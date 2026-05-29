@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cream City — Ice Cream & Café, Palakollu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FFF8EE;
+  --cream2: #FFF0D6;
+  --coral: #FF6B47;
+  --coral-dark: #E04B27;
+  --pink: #FF9DB5;
+  --mint: #3ECFAD;
+  --mint-dark: #1AAA8A;
+  --choco: #2D1B0E;
+  --choco-light: #5C3317;
+  --gold: #F5A623;
+  --lavender: #C9B8FF;
+  --sky: #85D8F7;
+  --text: #1A0F00;
+  --text-mid: #5A3E28;
+  --text-light: #9A7A60;
+  --card-bg: #FFFAF4;
+  --white: #FFFFFF;
+  --border: rgba(93,62,30,0.12);
+  --r: 18px;
+  --r-sm: 10px;
+  --shadow: 0 8px 40px rgba(45,27,14,0.10);
+  --shadow-sm: 0 4px 16px rgba(45,27,14,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.serif { font-family: 'Fraunces', serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,248,238,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.25rem;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--coral), var(--pink));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px; color: white; font-weight: 900;
+}
+.nav-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 900; font-size: 20px;
+  color: var(--choco);
+  letter-spacing: -0.5px;
+}
+.nav-actions {
+  display: flex; gap: 10px; align-items: center;
+}
+.nav-wa {
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  text-decoration: none;
+}
+.nav-wa svg { width: 16px; height: 16px; fill: white; }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  padding-top: 58px;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-bg-blobs {
+  position: absolute; inset: 0; pointer-events: none;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+.blob-1 { width: 300px; height: 300px; background: var(--coral); top: -60px; right: -60px; animation: blobMove 8s ease-in-out infinite; }
+.blob-2 { width: 250px; height: 250px; background: var(--pink); bottom: 100px; left: -80px; animation: blobMove 10s ease-in-out infinite reverse; }
+.blob-3 { width: 200px; height: 200px; background: var(--mint); top: 40%; right: 10%; animation: blobMove 12s ease-in-out infinite; }
+.blob-4 { width: 180px; height: 180px; background: var(--gold); top: 30%; left: 20%; animation: blobMove 9s ease-in-out infinite reverse; }
+
+@keyframes blobMove {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(15px,-20px) scale(1.05); }
+  66% { transform: translate(-10px,15px) scale(0.95); }
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  padding: 3rem 1.25rem 2rem;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 1.5rem;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 40px; padding: 8px 16px;
+  font-size: 13px; font-weight: 600; color: var(--choco-light);
+  box-shadow: var(--shadow-sm);
+  animation: fadeDown 0.6s ease both;
+}
+.hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.8rem, 11vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  color: var(--choco);
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--coral), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1rem; color: var(--text-mid);
+  max-width: 340px;
+  animation: fadeUp 0.7s 0.2s ease both;
+  font-weight: 500;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.tag {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 12.5px; font-weight: 600; color: var(--choco-light);
+  box-shadow: var(--shadow-sm);
+}
+.tag.hot { background: var(--coral); color: white; border-color: var(--coral); }
+.tag.cool { background: var(--mint); color: white; border-color: var(--mint); }
+
+.hero-ctas {
+  display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 340px;
+  animation: fadeUp 0.7s 0.35s ease both;
+}
+.btn-primary {
+  background: var(--coral);
+  color: white; border: none;
+  border-radius: 50px; padding: 16px 28px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 16px;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(255,107,71,0.4);
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-secondary {
+  background: white; color: var(--choco);
+  border: 1.5px solid var(--border);
+  border-radius: 50px; padding: 14px 28px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600; font-size: 15px;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform 0.2s; box-shadow: var(--shadow-sm);
+}
+.btn-secondary:active { transform: scale(0.97); }
+
+/* HERO VISUAL */
+.hero-visual {
+  position: relative;
+  width: 100%; max-width: 380px;
+  margin: 0 auto;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.hero-scoop-container {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cream2), white);
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 110px;
+  box-shadow: 0 20px 60px rgba(255,107,71,0.2), inset 0 -8px 20px rgba(255,107,71,0.1);
+  animation: float 4s ease-in-out infinite;
+  border: 3px solid rgba(255,255,255,0.8);
+  position: relative;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+.hero-floating-cards {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hfc {
+  position: absolute;
+  background: white;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; color: var(--choco);
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+.hfc:nth-child(2) { animation-delay: -1s; }
+.hfc:nth-child(3) { animation-delay: -2s; }
+.hfc:nth-child(4) { animation-delay: -0.5s; }
+.hfc-1 { top: 10px; left: 0; font-size: 18px; }
+.hfc-2 { top: 30px; right: 0; font-size: 18px; }
+.hfc-3 { bottom: 40px; left: -10px; font-size: 18px; }
+.hfc-4 { bottom: 10px; right: 10px; font-size: 18px; }
+
+/* TRUST STRIP */
+.trust-strip {
+  background: var(--choco);
+  overflow: hidden;
+  padding: 14px 0;
+}
+.trust-scroll {
+  display: flex; gap: 40px;
+  animation: scrollX 18s linear infinite;
+  width: max-content;
+}
+@keyframes scrollX { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  color: white; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.trust-item span.ti { font-size: 18px; }
+.trust-dot { color: var(--coral); font-size: 20px; }
+
+/* SECTION BASICS */
+section { padding: 3.5rem 1.25rem; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--coral);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -1px; color: var(--choco);
+  margin-bottom: 1.5rem;
+}
+
+/* QUICK ORDER STRIP */
+.order-strip {
+  background: white;
+  border-radius: var(--r);
+  padding: 1.25rem;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.order-strip-title {
+  font-weight: 700; font-size: 15px; color: var(--choco);
+  display: flex; align-items: center; gap: 8px;
+}
+.order-strip-title .emoji { font-size: 20px; }
+.order-options {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.order-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 8px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none;
+}
+.order-opt.active, .order-opt:active {
+  border-color: var(--coral);
+  background: rgba(255,107,71,0.05);
+}
+.order-opt .emo { font-size: 26px; }
+.order-opt .lbl { font-size: 11.5px; font-weight: 700; color: var(--choco); }
+.order-opt .sublbl { font-size: 10px; color: var(--text-light); }
+
+/* MENU */
+.menu-section { background: var(--cream); }
+
+.category-tabs {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding-bottom: 4px; margin-bottom: 1.5rem;
+  scrollbar-width: none;
+}
+.category-tabs::-webkit-scrollbar { display: none; }
+.cat-tab {
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  background: white;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--text-mid);
+  cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+.cat-tab.active {
+  background: var(--coral); border-color: var(--coral); color: white;
+}
+
+.menu-grid { display: flex; flex-direction: column; gap: 14px; }
+
+.menu-category { display: none; flex-direction: column; gap: 14px; }
+.menu-category.active { display: flex; }
+
+.menu-card {
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+.menu-card:active { transform: scale(0.99); }
+.menu-card-emoji {
+  width: 90px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--cream2), var(--cream));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+}
+.menu-card-info {
+  padding: 14px 16px; flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.menu-card-name {
+  font-weight: 700; font-size: 15px; color: var(--choco);
+}
+.menu-card-desc {
+  font-size: 12.5px; color: var(--text-light); line-height: 1.4;
+}
+.menu-card-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.menu-card-price {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 17px; color: var(--coral);
+}
+.menu-card-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+}
+.badge-hot { background: rgba(255,107,71,0.12); color: var(--coral-dark); }
+.badge-new { background: rgba(62,207,173,0.12); color: var(--mint-dark); }
+.badge-popular { background: rgba(245,166,35,0.15); color: #B07000; }
+
+/* AMBIENCE */
+.ambience-section {
+  background: var(--choco);
+  color: white;
+  padding: 3.5rem 1.25rem;
+  overflow: hidden;
+}
+.ambience-section .section-label { color: var(--gold); }
+.ambience-section .section-title { color: white; }
+
+.ambience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 0;
+}
+.ambience-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex; align-items: flex-end;
+  position: relative;
+}
+.ambience-card.tall { grid-row: span 2; aspect-ratio: auto; }
+.ambience-card-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+}
+.ambience-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(45,27,14,0.85) 0%, transparent 60%);
+}
+.ambience-card-label {
+  position: relative; z-index: 1;
+  padding: 14px;
+  font-weight: 700; font-size: 13.5px; color: white;
+  line-height: 1.3;
+}
+.ambience-card-sublabel { font-size: 11px; opacity: 0.7; font-weight: 500; }
+
+.ambience-feats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin-top: 1.5rem;
+}
+.ambience-feat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--r-sm);
+  padding: 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.ambience-feat-icon { font-size: 24px; flex-shrink: 0; }
+.ambience-feat-text { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.9); }
+.ambience-feat-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; font-weight: 400; }
+
+/* REVIEWS */
+.reviews-section { background: var(--cream2); }
+.star-row { display: flex; gap: 2px; }
+.star { color: var(--gold); font-size: 14px; }
+.review-summary {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 1.5rem;
+  background: white;
+  border-radius: var(--r);
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.review-big-num {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem; font-weight: 900; color: var(--choco);
+  line-height: 1; flex-shrink: 0;
+}
+.review-summary-right {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.review-count { font-size: 13px; color: var(--text-light); font-weight: 500; }
+
+.reviews-scroll {
+  display: flex; gap: 14px; overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.reviews-scroll::-webkit-scrollbar { display: none; }
+.review-card {
+  flex-shrink: 0; width: 270px;
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.review-text {
+  font-size: 13.5px; color: var(--text-mid); line-height: 1.5;
+  margin: 10px 0;
+  font-style: italic;
+}
+.review-text::before { content: '"'; color: var(--coral); font-size: 20px; font-family: 'Fraunces', serif; }
+.review-text::after { content: '"'; color: var(--coral); font-size: 20px; font-family: 'Fraunces', serif; }
+.review-author {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px;
+}
+.review-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: white; flex-shrink: 0;
+}
+.review-name { font-weight: 700; font-size: 13px; color: var(--choco); }
+.review-date { font-size: 11px; color: var(--text-light); }
+
+/* LOCATION */
+.location-section { background: var(--cream); }
+.location-card {
+  background: white;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.location-map-placeholder {
+  height: 200px;
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.location-map-placeholder::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.1);
+}
+.location-map-pin {
+  position: absolute;
+  bottom: 50px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  animation: pinBounce 2s ease-in-out infinite;
+}
+@keyframes pinBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+.pin-circle {
+  width: 44px; height: 44px;
+  background: var(--coral);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(255,107,71,0.5);
+}
+.pin-circle::after {
+  content: '🍦';
+  transform: rotate(45deg);
+  font-size: 18px;
+}
+.pin-shadow {
+  width: 16px; height: 6px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 50%;
+  margin-top: 4px;
+}
+.location-info { padding: 1.25rem; }
+.location-info h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem; font-weight: 900; color: var(--choco);
+  margin-bottom: 6px;
+}
+.location-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; color: var(--text-mid);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.location-row:last-child { border-bottom: none; }
+.location-row .ico { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+.contact-actions {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 1.25rem;
+}
+.contact-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px;
+  border-radius: 50px;
+  font-weight: 700; font-size: 15px;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.2s;
+}
+.contact-btn:active { transform: scale(0.98); }
+.cb-wa { background: #25D366; color: white; }
+.cb-call { background: var(--coral); color: white; }
+.cb-maps { background: white; color: var(--choco); border: 1.5px solid var(--border); }
+.cb-maps-inner { display: flex; align-items: center; gap: 8px; }
+
+/* DELIVERY STRIP */
+.delivery-section {
+  background: linear-gradient(135deg, var(--coral), #FF8C42);
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+}
+.delivery-section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem; font-weight: 900;
+  color: white; margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.delivery-section p {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px; margin-bottom: 1.5rem;
+}
+.delivery-options {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.del-opt {
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: white;
+  min-width: 90px;
+}
+.del-opt .dico { font-size: 28px; }
+.del-opt .dlbl { font-size: 12.5px; font-weight: 700; }
+.del-opt .dsub { font-size: 11px; opacity: 0.75; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: white; color: var(--coral);
+  border-radius: 50px; padding: 15px 30px;
+  font-weight: 700; font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.btn-white:active { transform: scale(0.98); }
+
+/* FOOTER */
+footer {
+  background: var(--choco);
+  padding: 2.5rem 1.25rem 1.5rem;
+  color: rgba(255,255,255,0.6);
+}
+.footer-logo-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem;
+}
+.footer-logo {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--coral), var(--pink));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 22px; color: white; font-weight: 900;
+}
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 900;
+  color: white;
+}
+.footer-brand-sub { font-size: 12px; opacity: 0.5; }
+.footer-links {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 1.5rem;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none; font-size: 13.5px; font-weight: 500;
+}
+.footer-divider {
+  height: 1px; background: rgba(255,255,255,0.1);
+  margin-bottom: 1.25rem;
+}
+.footer-bottom {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* STICKY ORDER BAR */
+.sticky-order {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 12px 1.25rem;
+  display: flex; gap: 10px;
+  box-shadow: 0 -8px 30px rgba(45,27,14,0.12);
+}
+.sticky-order .s-wa {
+  flex: 1; background: #25D366; color: white;
+  border: none; border-radius: 40px;
+  padding: 14px; font-weight: 700; font-size: 14.5px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+}
+.sticky-order .s-call {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--coral); color: white;
+  border: none; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0; text-decoration: none;
+  cursor: pointer;
+}
+.sticky-order svg { width: 20px; height: 20px; fill: white; }
+
+/* Spacer for sticky bar */
+.sticky-spacer { height: 80px; }
+
+/* Specials banner */
+.specials-banner {
+  background: linear-gradient(135deg, var(--lavender), #B8A5FF);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.specials-banner::after {
+  content: '✨';
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%); font-size: 40px; opacity: 0.3;
+}
+.specials-banner-icon { font-size: 36px; }
+.specials-banner-text h4 {
+  font-weight: 700; font-size: 15px; color: #2D1B6E;
+}
+.specials-banner-text p { font-size: 12.5px; color: #4A3090; margin-top: 2px; }
+
+/* Color themes for ambience cards */
+.ac-orange { background: linear-gradient(135deg, #FFB347, #FF8C42); }
+.ac-pink { background: linear-gradient(135deg, #FF9DB5, #FF6B8A); }
+.ac-teal { background: linear-gradient(135deg, #3ECFAD, #1AAA8A); }
+.ac-sky { background: linear-gradient(135deg, #85D8F7, #5BB8DC); }
+.ac-purple { background: linear-gradient(135deg, #C9B8FF, #9985FF); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">C</div>
+    <div class="nav-name">Cream City</div>
+  </div>
+  <div class="nav-actions">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Cream%20City!%20I%27d%20like%20to%20order." class="nav-wa" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order Now
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Open Now · Palakollu, AP
+    </div>
+    <h1 class="hero-title serif">
+      Chill Out.<br>Dig <em>In.</em>
+    </h1>
+    <p class="hero-sub">Stone ice creams, thickshakes, shawarma & more. Your go-to hangout spot in Palakollu.</p>
+    <div class="hero-tags">
+      <span class="tag cool">❄️ Stone Ice Creams</span>
+      <span class="tag hot">🔥 Shawarma</span>
+      <span class="tag">🥤 Thickshakes</span>
+      <span class="tag">🍕 Pizza</span>
+      <span class="tag cool">❄️ AC Seating</span>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-scoop-container">🍦</div>
+      <div class="hero-floating-cards">
+        <div class="hfc hfc-1">⭐ 28+ Reviews</div>
+        <div class="hfc hfc-2">🧊 Stone Ice Cream</div>
+        <div class="hfc hfc-3">👨‍👩‍👧‍👦 Family Friendly</div>
+        <div class="hfc hfc-4">🛵 Delivery</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27d%20like%20to%20order%20from%20Cream%20City." class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a href="#menu" class="btn-secondary">🍽️ Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-scroll">
+    <div class="trust-item">❄️ AC Seating</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">⭐ 28+ Happy Reviews</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🧊 Stone Ice Creams</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🛵 Home Delivery</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">👨‍👩‍👧 Family & Groups</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🍕 Pizza & Shawarma</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🥤 Thickshakes</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">📦 Takeaway Available</div>
+    <span class="trust-dot">·</span>
+    <!-- duplicate for seamless loop -->
+    <div class="trust-item">❄️ AC Seating</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">⭐ 28+ Happy Reviews</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🧊 Stone Ice Creams</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🛵 Home Delivery</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">👨‍👩‍👧 Family & Groups</div>
+    <span class="trust-dot">·</span>
+    <div class="trust-item">🍕 Pizza & Shawarma</div>
+    <span class="trust-dot">·</span>
+  </div>
+</div>
+
+<!-- ORDER OPTIONS -->
+<section style="background: var(--cream); padding: 2rem 1.25rem 0;">
+  <div class="order-strip reveal">
+    <div class="order-strip-title"><span class="emoji">⚡</span> How do you want it?</div>
+    <div class="order-options">
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27d%20like%20to%20dine%20in." class="order-opt active" target="_blank">
+        <span class="emo">🪑</span>
+        <span class="lbl">Dine In</span>
+        <span class="sublbl">AC seating</span>
+      </a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27d%20like%20to%20pick%20up%20an%20order." class="order-opt" target="_blank">
+        <span class="emo">🛍️</span>
+        <span class="lbl">Takeaway</span>
+        <span class="sublbl">Ready fast</span>
+      </a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27d%20like%20to%20order%20for%20delivery." class="order-opt" target="_blank">
+        <span class="emo">🛵</span>
+        <span class="lbl">Delivery</span>
+        <span class="sublbl">To your door</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label reveal">Our Menu</div>
+  <h2 class="section-title reveal">What are you<br>craving? 🤤</h2>
+
+  <div class="specials-banner reveal">
+    <span class="specials-banner-icon">🔥</span>
+    <div class="specials-banner-text">
+      <h4>Stone Ice Cream is here!</h4>
+      <p>Made fresh on a cold plate — must try.</p>
+    </div>
+  </div>
+
+  <div class="category-tabs reveal" id="catTabs">
+    <button class="cat-tab active" onclick="showCat('ice-cream', this)">🍦 Ice Cream</button>
+    <button class="cat-tab" onclick="showCat('stone', this)">🧊 Stone Ice Cream</button>
+    <button class="cat-tab" onclick="showCat('shakes', this)">🥤 Shakes</button>
+    <button class="cat-tab" onclick="showCat('juices', this)">🍹 Juices</button>
+    <button class="cat-tab" onclick="showCat('fastfood', this)">🍟 Fast Food</button>
+    <button class="cat-tab" onclick="showCat('shawarma', this)">🌯 Shawarma & Pizza</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <!-- ICE CREAM -->
+    <div class="menu-category active" id="cat-ice-cream">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍦</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Classic Scoops</div>
+            <div class="menu-card-desc">Strawberry, Chocolate, Vanilla & more seasonal flavours</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹60+</div>
+            <span class="menu-card-badge badge-popular">🔥 Popular</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍨</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Sundae Special</div>
+            <div class="menu-card-desc">Topped with hot fudge, nuts & cherry — a crowd favourite</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹90+</div>
+            <span class="menu-card-badge badge-hot">⭐ Bestseller</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍧</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Fruit Cups</div>
+            <div class="menu-card-desc">Fresh seasonal fruits layered with ice cream scoops</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹80+</div>
+            <span class="menu-card-badge badge-new">🌿 Fresh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STONE ICE CREAM -->
+    <div class="menu-category" id="cat-stone">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🧊</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Stone Ice Cream</div>
+            <div class="menu-card-desc">Rolled fresh on a -30°C cold stone plate — watch it being made!</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹120+</div>
+            <span class="menu-card-badge badge-hot">⭐ Signature</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍫</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Choco Stone Roll</div>
+            <div class="menu-card-desc">Oreo, chocolate sauce, brownie bits rolled into perfection</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹140+</div>
+            <span class="menu-card-badge badge-popular">🔥 Popular</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍓</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Berry Stone Roll</div>
+            <div class="menu-card-desc">Mixed berry compote with fresh cream stone rolls</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹130+</div>
+            <span class="menu-card-badge badge-new">✨ New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHAKES -->
+    <div class="menu-category" id="cat-shakes">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🥤</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Thickshakes</div>
+            <div class="menu-card-desc">Extra thick, extra creamy — Oreo, Kitkat, Nutella & more</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹100+</div>
+            <span class="menu-card-badge badge-hot">⭐ Must Try</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍌</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Classic Milkshakes</div>
+            <div class="menu-card-desc">Mango, Strawberry, Banana, Chocolate — smooth & chilled</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹80+</div>
+            <span class="menu-card-badge badge-popular">🔥 Popular</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">☕</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Cold Coffee</div>
+            <div class="menu-card-desc">Iced blend of espresso with creamy milk — perfectly bold</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹90+</div>
+            <span class="menu-card-badge badge-new">☕ New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUICES -->
+    <div class="menu-category" id="cat-juices">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍊</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Fresh Fruit Juices</div>
+            <div class="menu-card-desc">Orange, Mosambi, Watermelon — freshly squeezed daily</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹60+</div>
+            <span class="menu-card-badge badge-new">🌿 Fresh</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🥭</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Mango Madness</div>
+            <div class="menu-card-desc">Rich Alphonso mango pulp blended fresh — seasonal special</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹80+</div>
+            <span class="menu-card-badge badge-popular">🔥 Seasonal</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍋</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Lemonade & Coolers</div>
+            <div class="menu-card-desc">Mint lemonade, Virgin mojito, Jeera soda — beat the heat</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹50+</div>
+            <span class="menu-card-badge badge-hot">⭐ Bestseller</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAST FOOD -->
+    <div class="menu-category" id="cat-fastfood">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍟</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Loaded Fries</div>
+            <div class="menu-card-desc">Crispy fries with cheese sauce, jalapeños & toppings</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹80+</div>
+            <span class="menu-card-badge badge-popular">🔥 Popular</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍔</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Burgers & Wraps</div>
+            <div class="menu-card-desc">Veg & non-veg options, fresh veggies, special sauce</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹90+</div>
+            <span class="menu-card-badge badge-hot">⭐ Try It</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🌽</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Quick Snacks</div>
+            <div class="menu-card-desc">Puffs, sandwiches, corn cups — great for group hangouts</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹40+</div>
+            <span class="menu-card-badge badge-new">💸 Great Value</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHAWARMA & PIZZA -->
+    <div class="menu-category" id="cat-shawarma">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🌯</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Shawarma Roll</div>
+            <div class="menu-card-desc">Juicy chicken/veg in a pita with garlic sauce — crowd favourite</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹100+</div>
+            <span class="menu-card-badge badge-hot">⭐ Bestseller</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🥙</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Shawarma Box</div>
+            <div class="menu-card-desc">Shawarma strips with rice or fries — a proper meal</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹130+</div>
+            <span class="menu-card-badge badge-popular">🔥 Popular</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍕</div>
+        <div class="menu-card-info">
+          <div>
+            <div class="menu-card-name">Pizza</div>
+            <div class="menu-card-desc">6" & 8" options — Margherita, Pepperoni, BBQ Chicken & more</div>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price">₹120+</div>
+            <span class="menu-card-badge badge-new">🍕 New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 1.5rem; text-align: center;" class="reveal">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20Can%20I%20see%20the%20full%20menu?" class="btn-primary" style="display: inline-flex; justify-content: center;">
+      📋 Get Full Menu on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- AMBIENCE -->
+<section class="ambience-section" id="ambience">
+  <div class="section-label reveal">The Vibe</div>
+  <h2 class="section-title reveal">Your perfect<br>hangout spot ✌️</h2>
+
+  <div class="ambience-grid reveal">
+    <div class="ambience-card tall" style="grid-column: 1; grid-row: 1 / 3;">
+      <div class="ambience-card-bg ac-orange" style="font-size: 80px;">🍦</div>
+      <div class="ambience-card-overlay"></div>
+      <div class="ambience-card-label">
+        Stone Ice Cream Live
+        <div class="ambience-card-sublabel">Watch it being rolled</div>
+      </div>
+    </div>
+    <div class="ambience-card" style="grid-column: 2; grid-row: 1;">
+      <div class="ambience-card-bg ac-teal" style="font-size: 52px;">❄️</div>
+      <div class="ambience-card-overlay"></div>
+      <div class="ambience-card-label">
+        AC Seating
+        <div class="ambience-card-sublabel">Cool & comfy</div>
+      </div>
+    </div>
+    <div class="ambience-card" style="grid-column: 2; grid-row: 2;">
+      <div class="ambience-card-bg ac-pink" style="font-size: 52px;">👫</div>
+      <div class="ambience-card-overlay"></div>
+      <div class="ambience-card-label">
+        Friend Groups
+        <div class="ambience-card-sublabel">Group-friendly seating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambience-feats reveal">
+    <div class="ambience-feat">
+      <span class="ambience-feat-icon">❄️</span>
+      <div>
+        <div class="ambience-feat-text">AC Seating</div>
+        <div class="ambience-feat-sub">Stay cool inside</div>
+      </div>
+    </div>
+    <div class="ambience-feat">
+      <span class="ambience-feat-icon">👨‍👩‍👧</span>
+      <div>
+        <div class="ambience-feat-text">Family Friendly</div>
+        <div class="ambience-feat-sub">Kids love it here</div>
+      </div>
+    </div>
+    <div class="ambience-feat">
+      <span class="ambience-feat-icon">🎓</span>
+      <div>
+        <div class="ambience-feat-text">Student Hangout</div>
+        <div class="ambience-feat-sub">Easy on the pocket</div>
+      </div>
+    </div>
+    <div class="ambience-feat">
+      <span class="ambience-feat-icon">📸</span>
+      <div>
+        <div class="ambience-feat-text">Insta-worthy</div>
+        <div class="ambience-feat-sub">Cute food = good content</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label reveal">Real Reviews</div>
+  <h2 class="section-title reveal">What people<br>are saying 💬</h2>
+
+  <div class="review-summary reveal">
+    <div class="review-big-num">4.2</div>
+    <div class="review-summary-right">
+      <div class="star-row">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:0.3">★</span>
+      </div>
+      <div class="review-count">Based on 28+ customer reviews</div>
+      <div style="font-size: 12px; color: var(--mint-dark); font-weight: 600; margin-top: 4px;">✅ Verified Google Reviews</div>
+    </div>
+  </div>
+
+  <div class="reviews-scroll reveal">
+
+    <div class="review-card">
+      <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="review-text">The stone ice cream is absolutely worth it. Never seen anything like it in Palakollu. The AC seating makes it a great chill spot.</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: var(--coral);">P</div>
+        <div>
+          <div class="review-name">Pranav K.</div>
+          <div class="review-date">2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:0.3">★</span></div>
+      <div class="review-text">Thickshakes are thick — for real. Oreo thickshake hit different. Came here with friends and we all loved it. Good vibes.</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: var(--mint);">S</div>
+        <div>
+          <div class="review-name">Sneha M.</div>
+          <div class="review-date">1 month ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="review-text">Shawarma was surprisingly good for a dessert café! Kids had ice cream, I had shawarma. Great place for the whole family.</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: var(--gold); color: var(--choco);">R</div>
+        <div>
+          <div class="review-name">Ravi T.</div>
+          <div class="review-date">3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:0.3">★</span></div>
+      <div class="review-text">Nice ambience for Palakollu. The cold stone ice cream is something different — our group of 7 all ordered it. Will come back.</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: var(--lavender); color: var(--choco);">A</div>
+        <div>
+          <div class="review-name">Ananya V.</div>
+          <div class="review-date">1 month ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="review-text">Best milkshake in town, no debate. AC inside is a huge plus in summer. Delivery was quick too. Recommended.</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: var(--pink); color: white;">K</div>
+        <div>
+          <div class="review-name">Karthik R.</div>
+          <div class="review-date">2 months ago</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DELIVERY SECTION -->
+<section class="delivery-section" id="delivery">
+  <h2>Order your way 🛵</h2>
+  <p>Dine in with AC comfort, takeaway in minutes, or get it delivered to your door.</p>
+  <div class="delivery-options">
+    <div class="del-opt">
+      <span class="dico">🪑</span>
+      <span class="dlbl">Dine In</span>
+      <span class="dsub">AC seating</span>
+    </div>
+    <div class="del-opt">
+      <span class="dico">🛍️</span>
+      <span class="dlbl">Takeaway</span>
+      <span class="dsub">Ready fast</span>
+    </div>
+    <div class="del-opt">
+      <span class="dico">🛵</span>
+      <span class="dlbl">Delivery</span>
+      <span class="dsub">To your door</span>
+    </div>
+  </div>
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27d%20like%20to%20place%20an%20order." class="btn-white" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF6B47"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chat with us on WhatsApp
+  </a>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-title reveal">Come visit us 📍</h2>
+
+  <div class="location-card reveal">
+    <div class="location-map-placeholder">
+      🗺️
+      <div class="location-map-pin">
+        <div class="pin-circle"></div>
+        <div class="pin-shadow"></div>
+      </div>
+    </div>
+    <div class="location-info">
+      <h3>Cream City</h3>
+      <div class="location-row">
+        <span class="ico">📍</span>
+        <span>Palakollu, West Godavari District, Andhra Pradesh</span>
+      </div>
+      <div class="location-row">
+        <span class="ico">⏰</span>
+        <span>Open daily · 11:00 AM – 11:00 PM</span>
+      </div>
+      <div class="location-row">
+        <span class="ico">❄️</span>
+        <span>AC seating · Dine-in, Takeaway & Delivery</span>
+      </div>
+      <div class="location-row">
+        <span class="ico">👥</span>
+        <span>Group-friendly · Family-friendly · Kid-friendly</span>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Cream%20City!" class="contact-btn cb-wa" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:+91XXXXXXXXXX" class="contact-btn cb-call">
+          📞 Call Us Now
+        </a>
+        <a href="https://maps.google.com/?q=Palakollu+Andhra+Pradesh" class="contact-btn cb-maps" target="_blank">
+          <div class="cb-maps-inner">🗺️ Get Directions</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-row">
+    <div class="footer-logo">C</div>
+    <div>
+      <div class="footer-brand-name">Cream City</div>
+      <div class="footer-brand-sub">Ice Cream & Fast Food Café · Palakollu</div>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#ambience">Ambience</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#delivery">Order</a>
+    <a href="#location">Location</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div>© 2025 Cream City, Palakollu. All rights reserved.</div>
+    <div>Stone ice creams · Thickshakes · Shawarma · Pizza · Juices</div>
+  </div>
+</footer>
+
+<div class="sticky-spacer"></div>
+
+<!-- STICKY ORDER BAR -->
+<div class="sticky-order">
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Cream%20City!%20I%27d%20like%20to%20order." class="s-wa" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order on WhatsApp
+  </a>
+  <a href="tel:+91XXXXXXXXXX" class="s-call">📞</a>
+</div>
+
+<script>
+// Category tabs
+function showCat(id, el) {
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('active');
+  el.classList.add('active');
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger reveal
+document.querySelectorAll('.menu-card.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i * 60) + 'ms';
+});
+document.querySelectorAll('.ambience-feat.reveal, .ambience-feat').forEach((el, i) => {
+  el.style.transitionDelay = (i * 80) + 'ms';
+});
+</script>
+</body>
+</html>
